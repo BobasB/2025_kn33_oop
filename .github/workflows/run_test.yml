@@ -48,7 +48,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
         - name: "Запуск кастомного Action для тестів"
-          uses: ./.github/actions/my_step
+          uses: ./.github/actions/my_step@main
           with:
             lab_folder: "./testing/2_lab"
         - name: "Запуск Pytest для 2 лабораторної"
