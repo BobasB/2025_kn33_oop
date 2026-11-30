@@ -31,11 +31,13 @@ runs:
         key: ${{ runner.os }}-poetry
 
     - name: Install Poetry
+      shell: bash
       run: |
         curl -sSL https://install.python-poetry.org | python3 - 
 
     - name: "Встановлюємо залежності"
       working-directory: ${{ inputs.lab_folder }}
+      shell: bash
       run: |
         poetry install
 

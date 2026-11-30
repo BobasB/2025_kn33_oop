@@ -47,6 +47,8 @@ jobs:
   run_test_lab_2:
     runs-on: ubuntu-latest
     steps:
+        - name: Checkout repository
+          uses: actions/checkout@v4
         - name: "Запуск кастомного Action для тестів"
           uses: ./.github/actions/my_step@main
           with:
