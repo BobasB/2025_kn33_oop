@@ -2,7 +2,8 @@ name: "Запуск тестів на всіх лабораторних"
 run-name: "Запуск тестів: ${{ github.actor }}, через коміт - ${{ github.event_name }}"
 
 on:
-  push:
+  #push:
+  workflow_dispatch:
 
 jobs:
   run_test_lab_1:
