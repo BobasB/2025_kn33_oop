@@ -1,0 +1,45 @@
+name: 'Запуск тестів'
+description: 'Команди для запуску тестів до лабораторних робіт'
+
+inputs:
+  lab_folder:
+    description: 'Папка де знайти тести до лабораторнизх робіт'
+    required: true
+
+outputs:
+  random-number:
+    description: "Випадкове число щоб знати що робота виконана"
+    value: ${{ steps.random-number-generator.outputs.random-number }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Setup Python
+      uses: actions/setup-python@v7
+      with:
+          python-version: '3.13'
+
+    - name: Cache Poetry dependencies
+      uses: actions/cache@v3
+      with:
+        path: |
+          ~/.cache/pypoetry
+          ~/.cache/pip
+        key: ${{ runner.os }}-poetry
+
+    - name: Install Poetry
+      run: |
+        curl -sSL https://install.python-poetry.org | python3 - 
+
+    - name: "Встановлюємо залежності"
+      working-directory: ${{ inputs.lab_folder }}
+      run: |
+        poetry install
+
+    - name: Вихідне випадкове число
+      id: random-number-generator
+      run: echo "random-number=$(echo $RANDOM)" >> $GITHUB_OUTPUT
+      shell: bash

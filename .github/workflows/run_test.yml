@@ -47,8 +47,14 @@ jobs:
   run_test_lab_2:
     runs-on: ubuntu-latest
     steps:
-        - name: Checkout repository
-          uses: actions/checkout@v4
+        - name: "Запуск кастомного Action для тестів"
+          uses: ./.github/actions/my_step
+          with:
+            lab_folder: "./testing/2_lab"
+        - name: "Запуск Pytest для 2 лабораторної"
+          working-directory: "./testing/2_lab"
+          run: |
+            poetry run pytest -v
   
   run_test_lab_3:
     runs-on: ubuntu-latest
