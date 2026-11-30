@@ -50,7 +50,7 @@ jobs:
         - name: Checkout repository
           uses: actions/checkout@v4
         - name: "Запуск кастомного Action для тестів"
-          uses: ./.github/actions/my_step@main
+          uses: ./.github/actions/my-step
           with:
             lab_folder: "./testing/2_lab"
         - name: "Запуск Pytest для 2 лабораторної"
