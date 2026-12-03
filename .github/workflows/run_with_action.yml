@@ -1,0 +1,30 @@
+name: "Запуск через кастомний Action"
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run_test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        lab_dir: ["./testing/1_lab", "./testing/2_lab"]
+    steps:
+        - name: Checkout repository
+          uses: actions/checkout@v4
+        - name: Use custom Action for tests
+          uses: ./.github/actions/my-step
+          with:
+            lab_folder: ${{ matrix.lab_dir }}
+        - parallel:
+          # Запуск тестів Unittest та Pytest у паралельних потоках
+            - name: "Запускаємо тести Unittest"
+              working-directory: ${{ matrix.lab_dir }}
+              run: |
+                poetry run python -m unittest -v
+        
+            - name: "Запускаємо тести Pytest"
+              working-directory: ${{ matrix.lab_dir }}
+              run: |
+                poetry run pytest -v
+  
