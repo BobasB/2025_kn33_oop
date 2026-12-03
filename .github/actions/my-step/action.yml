@@ -30,11 +30,22 @@ runs:
           ~/.cache/pip
         key: ${{ runner.os }}-poetry
 
-    - name: Install Poetry
+    #- name: "Poetry як рекомендує офіційна документація"
+    #  shell: bash
+    #  run: |
+    #    curl -sSL https://install.python-poetry.org | python3 - 
+
+    - name: "Встановлюємо Poetry через Third-party Action"
+      uses: abatilo/actions-poetry@v4
+      with:
+        poetry-version: "latest"
+
+    - name: "Перевірка встановленого Poetry"
       shell: bash
       run: |
-        curl -sSL https://install.python-poetry.org | python3 - 
-
+        poetry --help
+        which poetry
+    
     - name: "Встановлюємо залежності"
       working-directory: ${{ inputs.lab_folder }}
       shell: bash
