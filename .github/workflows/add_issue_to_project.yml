@@ -1,0 +1,17 @@
+name: Add issues to KN-33 Board
+
+on:
+  issues:
+    types: [opened]
+
+permissions: {}
+
+jobs:
+  add-issue:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Add issue to project
+        uses: actions/add-to-project@v2.0.1
+        with:
+          project-url: https://github.com/users/BobasB/projects/5
+          github-token: ${{ secrets.PROJECTS_TOKEN }}
