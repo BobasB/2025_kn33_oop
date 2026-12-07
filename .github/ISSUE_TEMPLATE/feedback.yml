@@ -1,0 +1,73 @@
+name: "Зворотний зв’язок"
+description: "Повідомити про проблему, поставити запитання або запропонувати покращення"
+title: "[Зворотний зв’язок]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Дякуємо за звернення! Опишіть ситуацію якомога конкретніше та не додавайте паролі, токени чи інші секрети.
+
+  - type: dropdown
+    id: request_type
+    attributes:
+      label: Тип звернення
+      options:
+        - Повідомлення про помилку
+        - Запитання
+        - Пропозиція покращення
+        - Неточність у матеріалах
+    validations:
+      required: true
+
+  - type: dropdown
+    id: lab
+    attributes:
+      label: Лабораторна робота або розділ
+      options:
+        - Загальне питання щодо репозиторію
+        - Лабораторна робота 1
+        - Лабораторна робота 2
+        - Лабораторна робота 3
+        - Лабораторна робота 4
+        - Лабораторна робота 5
+        - Лабораторна робота 6
+        - Лабораторна робота 7
+    validations:
+      required: true
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Опис
+      description: Що сталося або що ви пропонуєте?
+      placeholder: Опишіть звернення.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Кроки для відтворення
+      description: Якщо повідомляєте про помилку, опишіть кроки, після яких вона виникає.
+      placeholder: |
+        1. Відкрийте ...
+        2. Запустіть ...
+        3. Побачте помилку ...
+    validations:
+      required: false
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Очікувана поведінка
+      description: Який результат ви очікували отримати?
+    validations:
+      required: false
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Додатковий контекст
+      description: Додайте текст помилки, посилання або скриншот, якщо це допоможе розібратися.
+    validations:
+      required: false
