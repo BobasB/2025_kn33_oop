@@ -5,6 +5,8 @@ description = "Створюємо проект для тестування"
 authors = [
     {name = "BobasB",email = "bugil.bogdan@gmail.com"}
 ]
+
+
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
